@@ -1,0 +1,79 @@
+<idea-plugin>
+    <id>com.github.artemis.marimo</id>
+    <name>marimo</name>
+    <vendor email="artemis@example.invalid">Artemis</vendor>
+    <description><![CDATA[
+        Native marimo notebook editor for PyCharm and IntelliJ IDEA Ultimate.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.python</depends>
+
+    <resource-bundle>messages.MarimoBundle</resource-bundle>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceImplementation="com.github.artemis.marimo.settings.MarimoSettingsService"/>
+
+        <projectService serviceImplementation="com.github.artemis.marimo.lsp.MarimoLspProcessService"/>
+        <projectService serviceImplementation="com.github.artemis.marimo.notebook.MarimoNotebookManager"/>
+        <projectService serviceImplementation="com.github.artemis.marimo.notebook.MarimoExecutionService"/>
+        <projectService serviceImplementation="com.github.artemis.marimo.notebook.MarimoDiagnosticsService"/>
+        <projectService serviceImplementation="com.github.artemis.marimo.render.MarimoRendererService"/>
+        <projectService serviceImplementation="com.github.artemis.marimo.notebook.MarimoPythonInterpreterResolver"/>
+
+        <applicationConfigurable
+                id="marimo.settings"
+                parentId="tools"
+                displayName="marimo"
+                instance="com.github.artemis.marimo.settings.MarimoSettingsConfigurable"/>
+
+        <fileEditorProvider implementation="com.github.artemis.marimo.editor.MarimoFileEditorProvider"/>
+
+        <toolWindow
+                id="marimo"
+                anchor="right"
+                icon="/icons/marimo.svg"
+                factoryClass="com.github.artemis.marimo.toolwindow.MarimoToolWindowFactory"/>
+
+        <notificationGroup id="marimo" displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <group id="marimo.toolsMenu" text="marimo" popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <action id="marimo.newNotebook" class="com.github.artemis.marimo.actions.NewNotebookAction" text="New Notebook"/>
+            <action id="marimo.openAsNotebook" class="com.github.artemis.marimo.actions.OpenAsNotebookAction" text="Open as marimo Notebook"/>
+            <separator/>
+            <action id="marimo.runCell" class="com.github.artemis.marimo.actions.RunCellAction" text="Run Cell"/>
+            <action id="marimo.runStaleCells" class="com.github.artemis.marimo.actions.RunStaleCellsAction" text="Run Stale Cells"/>
+            <action id="marimo.runAll" class="com.github.artemis.marimo.actions.RunAllAction" text="Run All Cells"/>
+            <action id="marimo.interrupt" class="com.github.artemis.marimo.actions.InterruptAction" text="Interrupt"/>
+            <action id="marimo.restartKernel" class="com.github.artemis.marimo.actions.RestartKernelAction" text="Restart Kernel"/>
+            <separator/>
+            <action id="marimo.createSetupCell" class="com.github.artemis.marimo.actions.CreateSetupCellAction" text="Create Setup Cell"/>
+            <action id="marimo.convertToMarimo" class="com.github.artemis.marimo.actions.ConvertToMarimoAction" text="Convert to marimo"/>
+            <action id="marimo.exportHtml" class="com.github.artemis.marimo.actions.ExportHtmlAction" text="Export HTML"/>
+            <action id="marimo.exportIpynb" class="com.github.artemis.marimo.actions.ExportIpynbAction" text="Export ipynb"/>
+            <separator/>
+            <action id="marimo.showDiagnostics" class="com.github.artemis.marimo.actions.ShowDiagnosticsAction" text="Show Diagnostics"/>
+            <action id="marimo.restartLsp" class="com.github.artemis.marimo.actions.RestartLspAction" text="Restart marimo-lsp"/>
+            <action id="marimo.openDocumentation" class="com.github.artemis.marimo.actions.OpenDocumentationAction" text="Open Documentation"/>
+        </group>
+
+        <group id="marimo.editorToolbar" text="marimo" popup="false">
+            <action id="marimo.toolbar.runStaleCells" class="com.github.artemis.marimo.actions.RunStaleCellsAction" text="Run Stale"/>
+            <action id="marimo.toolbar.runAll" class="com.github.artemis.marimo.actions.RunAllAction" text="Run All"/>
+            <action id="marimo.toolbar.interrupt" class="com.github.artemis.marimo.actions.InterruptAction" text="Interrupt"/>
+            <action id="marimo.toolbar.restartKernel" class="com.github.artemis.marimo.actions.RestartKernelAction" text="Restart"/>
+            <action id="marimo.toolbar.exportHtml" class="com.github.artemis.marimo.actions.ExportHtmlAction" text="Export HTML"/>
+            <action id="marimo.toolbar.showDiagnostics" class="com.github.artemis.marimo.actions.ShowDiagnosticsAction" text="Diagnostics"/>
+        </group>
+
+        <group id="marimo.editorPopup" text="marimo" popup="true">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            <action id="marimo.popup.openAsNotebook" class="com.github.artemis.marimo.actions.OpenAsNotebookAction" text="Open as marimo Notebook"/>
+            <action id="marimo.popup.runCell" class="com.github.artemis.marimo.actions.RunCellAction" text="Run Cell"/>
+            <action id="marimo.popup.runAll" class="com.github.artemis.marimo.actions.RunAllAction" text="Run All Cells"/>
+        </group>
+    </actions>
+</idea-plugin>

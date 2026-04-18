@@ -1,0 +1,23 @@
+# Gradle and build output
+.gradle/
+build/
+out/
+.kotlin/
+
+# IntelliJ Platform plugin sandbox
+.intellijPlatform/
+
+# IDE and local project metadata
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Local configuration and secrets
+.env
+.env.*
+local.properties
+
+# Logs and OS metadata
+*.log
+.DS_Store
